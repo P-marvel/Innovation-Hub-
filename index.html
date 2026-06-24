@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVATION HUB | Architects of Innovation Hubs</title>
+    <style>
+        /* --- Design System & Variables --- */
+        :root {
+            --primary: #0f172a;       /* Deep Slate */
+            --accent: #2563eb;        /* Tech Blue */
+            --accent-light: #60a5fa;  /* Light Blue */
+            --text-dark: #1e293b;     /* Dark Charcoal */
+            --text-light: #f8fafc;    /* Soft White */
+            --bg-light: #f1f5f9;      /* Light Gray */
+            --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background-color: rgba(15, 23, 42, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-light);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+
+        .cta-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 1rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+
+        /* --- Sections Shared --- */
+        section {
+            padding: 6rem 2rem 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 0.5rem auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- Services Grid --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            border-top: 5px solid var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* --- Portfolio Section --- */
+        #portfolio {
+            background-color: #fafafa;
+            max-width: 100%;
+        }
+
+        .portfolio-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Contact Form --- */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: var(--font);
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* --- Mobile Responsive Menu --- */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.25rem; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                padding: 2rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">INNOVATION<span>Build</span></div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#services">Expertise</a></li>
+                <li><a href="#portfolio">Hubs</a></li>
+                <li><a href="#contact" class="cta-btn">Let's Build</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Building Spaces Where the Future is Engineered</h1>
+            <p>We specialize in constructing state-of-the-art innovation hubs, flexible tech campuses, and collaborative R&D centers designed for tomorrow's breakthroughs.</p>
+            <a href="#contact" class="cta-btn" style="padding: 1rem 2rem; font-size: 1.1rem;">Discuss Your Project</a>
+        </div>
+    </section>
+
+    <!-- Services / Expertise Section -->
+    <section id="services">
+        <h2 class="section-title">Specialized Construction Expertise</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Adaptive Tech Environments</h3>
+                <p>Modular layouts, underfloor zoning, and variable grid systems that allow workspaces to evolve seamlessly as technology scales.</p>
+            </div>
+            <div class="service-card">
+                <h3>Ultra-High Bandwidth Infrastructure</h3>
+                <p>Integration of dedicated server rooms, localized clean power grids, and dense fiber routing baked straight into the structural core.</p>
+            </div>
+            <div class="service-card">
+                <h3>Collaborative Architecture</h3>
+                <p>Constructing multi-story atriums, interactive acoustic spaces, and hardware maker-spaces engineered to foster cross-pollination of ideas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <div id="portfolio">
+        <section>
+            <h2 class="section-title">Featured Innovations</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img" style="background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="portfolio-info">
+                        <span class="tag">AI Research Center</span>
+                        <h3>The Catalyst Complex</h3>
+                        <p>A 45,000 sq. ft. campus featuring modular computational labs and smart HVAC systems mapping airflow to server load.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img" style="background-image: url('https://images.unsplash.com/photo-1542744094-2ab25be78b90?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="portfolio-info">
+                        <span class="tag">Hardware Incubator</span>
+                        <h3>Foundry 21</h3>
+                        <p>Heavy-infrastructure build optimizing vibration-isolated floors for high-precision 3D printing and hardware prototyping lines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Build Your Innovation Ecosystem</h2>
+        <div class="contact-container">
+            <form id="projectForm">
+                <div class="form-group">
+                    <label for="name">Company Name</label>
+                    <input type="text" id="name" required placeholder="e.g., Quantum Labs">
+                </div>
+                <div class="form-group">
+                    <label for="email">Contact Email</label>
+                    <input type="email" id="email" required placeholder="you@company.com">
+                </div>
+                <div class="form-group">
+                    <label for="scope">Project Scope & Vision</label>
+                    <textarea id="scope" rows="5" required placeholder="Tell us about the hub layout, tech constraints, or target capacity..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Request Feasibility Consultation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 NexusBuild Construction Group. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Responsive mobile menu toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked (on mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Basic form submission interception
+        document.getElementById('projectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Our engineering design team will review your scope and follow up within 2 business days.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
